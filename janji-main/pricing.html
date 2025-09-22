@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Pricing - Abdul Waseh</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .pricing-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            padding: 120px 0 80px;
+        }
+        
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .pricing-header h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+        
+        .pricing-header p {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+        
+        .service-info {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+        
+        .service-info h2 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .service-info p {
+            color: var(--text-color);
+            opacity: 0.8;
+            font-size: 1.1rem;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 2px solid transparent;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gradient-start);
+            box-shadow: 0 30px 60px rgba(102, 126, 234, 0.15);
+        }
+        
+        .pricing-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .pricing-card.urgent {
+            border-color: #14b8a6;
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.02), rgba(20, 184, 166, 0.05));
+        }
+        
+        .pricing-card.urgent::before {
+            background: linear-gradient(90deg, #14b8a6, #0d9488);
+        }
+        
+        .urgent-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: linear-gradient(135deg, #14b8a6, #0d9488);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .plan-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .price {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 0.3rem;
+            margin-bottom: 2rem;
+        }
+        
+        .currency {
+            font-size: 1.5rem;
+            color: var(--gradient-start);
+            font-weight: 600;
+        }
+        
+        .amount {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+        
+        .period {
+            font-size: 1.2rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+        
+        .features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 2.5rem 0;
+        }
+        
+        .features li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            color: var(--text-color);
+            font-size: 1rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        
+        .features li:last-child {
+            border-bottom: none;
+        }
+        
+        .features i {
+            color: #10b981;
+            font-size: 1.1rem;
+            background: rgba(16, 185, 129, 0.1);
+            padding: 0.4rem;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .select-plan-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            border: none;
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .select-plan-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .select-plan-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.3);
+        }
+        
+        .select-plan-btn:hover::before {
+            left: 100%;
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--white);
+            color: var(--gradient-start);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 3rem;
+            border: 2px solid var(--gradient-start);
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background: var(--gradient-start);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .pricing-page {
+                padding: 100px 0 60px;
+            }
+            
+            .pricing-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                padding: 0 1rem;
+            }
+            
+            .pricing-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .amount {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <h1>Abdul Waseh</h1>
+            <p>Your Digital Partner</p>
+        </div>
+        <div class="nav-links">
+            <a href="index.html#home">Home</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#services">Services</a>
+            <a href="index.html#portfolio">Portfolio</a>
+            <a href="index.html#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Pricing Page -->
+    <section class="pricing-page">
+        <div class="container">
+            <div class="pricing-header">
+                <h1>Service Pricing</h1>
+                <p>Choose the perfect plan for your project needs</p>
+            </div>
+            
+            <div class="service-info">
+                <h2 id="serviceTitle">Select a Service</h2>
+                <p id="serviceDescription">Choose from our range of digital services</p>
+            </div>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card normal">
+                    <h3 class="plan-name">Normal Delivery</h3>
+                    <div class="price">
+                        <span class="currency">$</span>
+                        <span class="amount" id="normalPrice">299</span>
+                        <span class="period">/project</span>
+                    </div>
+                    <ul class="features">
+                        <li><i class="fas fa-check"></i> Standard delivery time</li>
+                        <li><i class="fas fa-check"></i> 2 revision rounds</li>
+                        <li><i class="fas fa-check"></i> Basic support</li>
+                        <li><i class="fas fa-check"></i> Source files included</li>
+                        <li><i class="fas fa-check"></i> Quality assurance</li>
+                    </ul>
+                    <button class="select-plan-btn" onclick="selectPlan('normal')">Choose Normal Plan</button>
+                </div>
+                
+                <div class="pricing-card urgent">
+                    <div class="urgent-badge">Urgent</div>
+                    <h3 class="plan-name">Express Delivery</h3>
+                    <div class="price">
+                        <span class="currency">$</span>
+                        <span class="amount" id="urgentPrice">499</span>
+                        <span class="period">/project</span>
+                    </div>
+                    <ul class="features">
+                        <li><i class="fas fa-check"></i> Fast-track delivery</li>
+                        <li><i class="fas fa-check"></i> Unlimited revisions</li>
+                        <li><i class="fas fa-check"></i> Priority support</li>
+                        <li><i class="fas fa-check"></i> Source files + documentation</li>
+                        <li><i class="fas fa-check"></i> Premium quality assurance</li>
+                    </ul>
+                    <button class="select-plan-btn" onclick="selectPlan('urgent')">Choose Express Plan</button>
+                </div>
+            </div>
+            
+            <div style="text-align: center;">
+                <a href="index.html#services" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Services
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Get service from URL parameter and update pricing
+        function getServiceFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('service');
+        }
+        
+        // Service data
+        const services = {
+            'web-development': {
+                title: 'Website Development',
+                description: 'Custom, responsive websites built with modern technologies',
+                normal: 299,
+                urgent: 499
+            },
+            'ecommerce': {
+                title: 'E-commerce Store Setup',
+                description: 'Complete online store solutions with WooCommerce',
+                normal: 399,
+                urgent: 599
+            },
+            'ui-ux': {
+                title: 'UI/UX Design',
+                description: 'User-centered design solutions for digital products',
+                normal: 249,
+                urgent: 449
+            },
+            'digital-marketing': {
+                title: 'Digital Marketing',
+                description: 'Strategic digital marketing campaigns and growth strategies',
+                normal: 199,
+                urgent: 349
+            },
+            'wordpress': {
+                title: 'WordPress Development',
+                description: 'Custom WordPress themes, plugins, and full-stack solutions',
+                normal: 179,
+                urgent: 299
+            },
+            'consulting': {
+                title: 'Digital Consulting',
+                description: 'Strategic digital transformation consulting',
+                normal: 149,
+                urgent: 249
+            }
+        };
+        
+        // Update page content based on service
+        function updateServiceInfo() {
+            const serviceType = getServiceFromURL();
+            const service = services[serviceType];
+            
+            if (service) {
+                document.getElementById('serviceTitle').textContent = service.title;
+                document.getElementById('serviceDescription').textContent = service.description;
+                document.getElementById('normalPrice').textContent = service.normal;
+                document.getElementById('urgentPrice').textContent = service.urgent;
+                document.title = `${service.title} - Pricing - Abdul Waseh`;
+            }
+        }
+        
+        // Handle plan selection
+        function selectPlan(plan) {
+            const serviceType = getServiceFromURL();
+            const service = services[serviceType];
+            
+            if (service) {
+                const message = `You've selected the ${plan} plan for ${service.title}.\n\nPrice: $${plan === 'normal' ? service.normal : service.urgent}\n\nWe'll contact you shortly to discuss your project!`;
+                alert(message);
+                
+                // Redirect to contact form
+                window.location.href = `index.html#contact`;
+            }
+        }
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            updateServiceInfo();
+        });
+    </script>
+</body>
+</html>
